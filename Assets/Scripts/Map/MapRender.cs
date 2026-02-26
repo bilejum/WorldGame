@@ -16,6 +16,9 @@ public class MapRender : MonoBehaviour
 
     // RuleTile资源
     [SerializeField] private TileBase grassTile;
+    [SerializeField] private TileBase waterTile;
+    [SerializeField] private TileBase mountainTile;
+    [SerializeField] private TileBase desertTile;
 
     private void LateUpdate()
     {
@@ -47,11 +50,11 @@ public class MapRender : MonoBehaviour
         {
             Vector2Int pos = kvp.Key;
             TileData tileData = kvp.Value;
+
             var tile = GetTileByType(tileData.GetTileType());
-
+            Debug.Log($"pos: {pos}, tileType: {tileData.GetTileType()}");
+            
             positions.Add(new Vector3Int(pos.x, pos.y, 0));
-
-            Debug.Log(tile);
             tiles.Add(tile);
         }
 
@@ -73,11 +76,11 @@ public class MapRender : MonoBehaviour
             case TileType.Grass:
                 return grassTile;
             case TileType.Water:
-                return grassTile;
+                return waterTile;
             case TileType.Mountain:
-                return grassTile;
+                return mountainTile;
             case TileType.Desert:
-                return grassTile;
+                return desertTile;
             default:
                 return grassTile;
         }

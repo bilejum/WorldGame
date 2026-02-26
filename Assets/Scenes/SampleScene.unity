@@ -403,6 +403,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _mapWidth: 100
   _mapHeight: 100
+  _noiseScale: 0.1
+  _seed: 0
 --- !u!114 &866452418
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -418,6 +420,9 @@ MonoBehaviour:
   tilemap: {fileID: 2067647214}
   tileSize: 1
   grassTile: {fileID: 11400000, guid: d69c0bf704981644b8ea9681bdd8e247, type: 2}
+  waterTile: {fileID: 11400000, guid: 0a113080603430940bb7946ed46d8400, type: 2}
+  mountainTile: {fileID: 11400000, guid: 56f9375f7f186784c883f0f32e926762, type: 2}
+  desertTile: {fileID: 11400000, guid: 95c7f65c71d38ea4ebd3963d63a50c35, type: 2}
 --- !u!1 &1475359160
 GameObject:
   m_ObjectHideFlags: 0
@@ -690,5 +695,5 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 2067955724}
-  - {fileID: 1475359162}
   - {fileID: 1588328154}
+  - {fileID: 1475359162}
