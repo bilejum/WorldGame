@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -6,21 +7,13 @@ using UnityEngine;
 /// </summary>
 public class MapData : MonoBehaviour
 {
-    // 地图宽度
-    public int mapWidth = 100;
-    // 地图高度
-    public int mapHeight = 100;
-    // 使用一维数组存储地块数据，性能更高
-    public TileData[] tileDataArray;
+    // 存储地图数据的字典
+    public Dictionary<Vector2Int, TileData> mapDataDic;
 
-    /// <summary>
-    /// 初始化地图数据
-    /// </summary>
-    public void Initialize(int width, int height)
+    private void Awake()
     {
-        mapWidth = width;
-        mapHeight = height;
-        tileDataArray = new TileData[width * height];
+        // 初始化字典
+        mapDataDic = new Dictionary<Vector2Int, TileData>();
     }
 
     /// <summary>
@@ -31,11 +24,8 @@ public class MapData : MonoBehaviour
     /// <param name="tileData">地块数据</param>
     public void SetTile(int x, int y, TileData tileData)
     {
-        int index = y * mapWidth + x;
-        if (index >= 0 && index < tileDataArray.Length)
-        {
-            tileDataArray[index] = tileData;
-        }
+        Vector2Int key = new Vector2Int(x, y);
+        mapDataDic[key] = tileData;
     }
 
     /// <summary>
@@ -43,44 +33,15 @@ public class MapData : MonoBehaviour
     /// </summary>
     /// <param name="x">X坐标</param>
     /// <param name="y">Y坐标</param>
-    /// <returns>地块数据</returns>
+    /// <returns>地块数据，如果不存在返回null</returns>
     public TileData GetTile(int x, int y)
     {
-        int index = y * mapWidth + x;
-        if (index >= 0 && index < tileDataArray.Length)
+        Vector2Int key = new Vector2Int(x, y);
+        if (mapDataDic.ContainsKey(key))
         {
-            return tileDataArray[index];
+            return mapDataDic[key];
         }
-        return new TileData(TileType.Grass);
-    }
-
-    /// <summary>
-    /// 获取地块颜色
-    /// </summary>
-    public Color GetTileColor(int x, int y)
-    {
-        TileData tile = GetTile(x, y);
-        return GetColorByType(tile.GetTileType());
-    }
-
-    /// <summary>
-    /// 根据地块类型获取颜色
-    /// </summary>
-    public Color GetColorByType(TileType tileType)
-    {
-        switch (tileType)
-        {
-            case TileType.Grass:
-                return Color.green;
-            case TileType.Water:
-                return Color.blue;
-            case TileType.Mountain:
-                return Color.gray;
-            case TileType.Desert:
-                return new Color(1f, 0.9f, 0.5f);
-            default:
-                return Color.white;
-        }
+        return default;
     }
 
     /// <summary>
@@ -89,15 +50,13 @@ public class MapData : MonoBehaviour
     public void PrintMap()
     {
         Debug.Log("========== 地图数据 ==========");
-        for (int y = 0; y < mapHeight; y++)
+        foreach (var kvp in mapDataDic)
         {
-            for (int x = 0; x < mapWidth; x++)
-            {
-                TileData tile = GetTile(x, y);
-                Debug.Log($"位置: ({x}, {y}) - 类型: {tile.GetTileType()}");
-            }
+            Vector2Int pos = kvp.Key;
+            TileData tile = kvp.Value;
+            Debug.Log($"位置: ({pos.x}, {pos.y}) - TileData: {tile}");
         }
-        Debug.Log($"总计地块数量: {tileDataArray.Length}");
+        Debug.Log($"总计地块数量: {mapDataDic.Count}");
         Debug.Log("==============================");
     }
 }
