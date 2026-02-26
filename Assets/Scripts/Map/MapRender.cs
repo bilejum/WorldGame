@@ -52,7 +52,6 @@ public class MapRender : MonoBehaviour
             TileData tileData = kvp.Value;
 
             var tile = GetTileByType(tileData.GetTileType());
-            Debug.Log($"pos: {pos}, tileType: {tileData.GetTileType()}");
             
             positions.Add(new Vector3Int(pos.x, pos.y, 0));
             tiles.Add(tile);
