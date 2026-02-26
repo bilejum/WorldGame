@@ -5,7 +5,7 @@ using UnityEngine;
 /// 存储地块数据
 /// </summary>
 /// 
-public struct TileData
+public class TileData
 {
     private TileType _tileType;
     private Color _color;

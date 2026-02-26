@@ -7,6 +7,7 @@ public class MapGenerator : MonoBehaviour
 
     private void Start()
     {
+        Debug.Log("MapGenerator Start: 开始生成地图");
         for (int x = 0; x < _mapWidth; x++)
         {
             for (int y = 0; y < _mapHeight; y++)
@@ -15,6 +16,7 @@ public class MapGenerator : MonoBehaviour
             }
 
         }
-        MapManager.Instance.MapData.PrintMap();
+        Debug.Log("MapGenerator Start: 地图生成完成");
+        // MapManager.Instance.MapData.PrintMap();
     }
 }

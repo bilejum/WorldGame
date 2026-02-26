@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,6 +14,7 @@ public class MapData : MonoBehaviour
     {
         // 初始化字典
         mapDataDic = new Dictionary<Vector2Int, TileData>();
+        Debug.Log("MapData Awake: 字典初始化完成");
     }
 
     /// <summary>
@@ -26,6 +27,10 @@ public class MapData : MonoBehaviour
     {
         Vector2Int key = new Vector2Int(x, y);
         mapDataDic[key] = tileData;
+        if (x == 0 && y == 0)
+        {
+            Debug.Log("MapData SetTile: 第一个地块设置成功");
+        }
     }
 
     /// <summary>
@@ -41,7 +46,7 @@ public class MapData : MonoBehaviour
         {
             return mapDataDic[key];
         }
-        return default;
+        return null;
     }
 
     /// <summary>
