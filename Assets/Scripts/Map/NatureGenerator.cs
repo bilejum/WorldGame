@@ -119,7 +119,7 @@ public class NatureGenerator : MonoBehaviour
                 if (dx == 0 && dy == 0) continue;
 
                 MapTile neighbour = mapData.GetTile(tile.x + dx, tile.y + dy);
-                if (neighbour != null && neighbour.hasTree)
+                if (neighbour != null && neighbour.hasObject)
                 {
                     return true;
                 }
@@ -135,7 +135,9 @@ public class NatureGenerator : MonoBehaviour
     private void SpawnNatureObject(MapChunk chunk, MapTile tile, NatureConfig config)
     {
         // 通过MapManager添加自然物
-        NatureObject natureObj = MapManager.Instance.AddNatureObject(chunk, config.type, tile.localX, tile.localY, config.prefab);
+        NatureObject natureObj = MapManager.Instance.AddNatureObject(
+            chunk, config.type, tile.localX, tile.localY, config.prefab,
+            config.yOffset, config.xOffset, config.sortingLayerName, config.sortingOrder);
         
         if (natureObj != null && natureObj.gameObject != null)
         {
@@ -151,7 +153,7 @@ public class NatureGenerator : MonoBehaviour
         }
 
         // 标记瓦片
-        tile.hasTree = true;
+        tile.hasObject = true;
     }
 
     /// <summary>

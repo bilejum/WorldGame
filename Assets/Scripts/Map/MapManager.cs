@@ -76,7 +76,7 @@ public class MapManager : MonoBehaviour
     /// <summary>
     /// 在指定位置添加自然物
     /// </summary>
-    public NatureObject AddNatureObject(MapChunk chunk, NatureType type, int x, int y, GameObject prefab)
+    public NatureObject AddNatureObject(MapChunk chunk, NatureType type, int x, int y, GameObject prefab, float yOffset = 0f, float xOffset = 0f, string sortingLayerName = "Default", int sortingOrder = 0)
     {
         if (chunk == null) return null;
 
@@ -88,7 +88,9 @@ public class MapManager : MonoBehaviour
         // 实例化游戏对象
         if (prefab != null)
         {
-            Vector3 worldPos = GridToWorld(tile.x, tile.y, -0.5f);
+            Vector3 worldPos = GridToWorld(tile.x, tile.y, 0f);
+            worldPos.y += yOffset;
+            worldPos.x += xOffset;
             GameObject obj = Instantiate(prefab, worldPos, Quaternion.identity);
             
             // 设置父对象
@@ -97,11 +99,19 @@ public class MapManager : MonoBehaviour
                 obj.transform.SetParent(chunk.natureParent);
             }
             
+            // 设置SortingLayer
+            SpriteRenderer spriteRenderer = obj.GetComponent<SpriteRenderer>();
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.sortingLayerName = sortingLayerName;
+                spriteRenderer.sortingOrder = sortingOrder;
+            }
+            
             natureObj.gameObject = obj;
         }
 
-        // 标记瓦片有自然物
-        tile.hasTree = true;
+        // 标记瓦片有东西
+        tile.hasObject = true;
 
         chunk.natureObjects.Add(natureObj);
         return natureObj;
@@ -123,7 +133,7 @@ public class MapManager : MonoBehaviour
         // 取消瓦片标记
         if (natureObj.tile != null)
         {
-            natureObj.tile.hasTree = false;
+            natureObj.tile.hasObject = false;
         }
 
         chunk.natureObjects.Remove(natureObj);
@@ -144,7 +154,7 @@ public class MapManager : MonoBehaviour
             }
             if (natureObj.tile != null)
             {
-                natureObj.tile.hasTree = false;
+                natureObj.tile.hasObject = false;
             }
         }
 
@@ -157,6 +167,6 @@ public class MapManager : MonoBehaviour
     public bool HasNatureObject(int x, int y)
     {
         MapTile tile = mapData?.GetTile(x, y);
-        return tile?.hasTree ?? false;
+        return tile?.hasObject ?? false;
     }
 }

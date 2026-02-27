@@ -64,7 +64,7 @@ public class InfoPanel : MonoBehaviour
         }
 
         if (localPosText != null)
-            localPosText.text = $"Local: ({tile.localX}, {tile.localY})" + (tile.hasTree ? " (has tree)" : " (no tree)");
+            localPosText.text = $"Local: ({tile.localX}, {tile.localY})" + (tile.hasObject ? " (has object)" : " (empty)");
 
 
         if (infoPanel != null)

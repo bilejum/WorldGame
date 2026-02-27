@@ -128,6 +128,8 @@ public class TileHighlighter : MonoBehaviour
         float size = mapData?.tileSize ?? 1f;
         highlightObj.transform.localScale = new Vector3(size/5, size/5, 1f);
 
+        highlightSprite.sortingLayerName = "UI";
+
         // 默认隐藏
         highlightObj.SetActive(false);
     }

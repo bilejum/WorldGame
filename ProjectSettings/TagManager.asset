@@ -41,3 +41,9 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Tile
+    uniqueID: 1000787425
+    locked: 0
+  - name: NatureObject
+    uniqueID: 965392677
+    locked: 0

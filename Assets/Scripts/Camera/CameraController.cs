@@ -31,6 +31,7 @@ public class CameraController : MonoBehaviour
     {
         cam = GetComponent<Camera>();
         
+      
         // 订阅事件
         GameEvent.OnGenerateComplete.AddListener(OnMapGenerateComplete);
         

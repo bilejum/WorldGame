@@ -59,6 +59,15 @@ public class NatureConfig
     public float maxScale = 1.2f;
     // 最大旋转角度
     public float maxRotation = 15f;
+    // X轴偏移
+    public float xOffset = 0f;
+
+    // Y轴偏移
+    public float yOffset = 0f;
+    // Sorting Layer名称
+    public string sortingLayerName = "Default";
+    // Sorting Order
+    public int sortingOrder = 0;
     // 允许生成的地形类型
     public TileType[] allowedTiles;
     // 邻居检测（避免与同类自然物相邻）
