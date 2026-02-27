@@ -39,10 +39,10 @@ public class Actor : MonoBehaviour
         currentTile = spawnTile;
         state = ActorState.Idle;
         
-        // 设置位置
+        // 设置位置（瓦片中心）
         if (spawnTile != null)
         {
-            Vector3 worldPos = MapManager.Instance.GridToWorld(spawnTile.x, spawnTile.y, 0);
+            Vector3 worldPos = MapManager.Instance.GridToWorld(spawnTile.x + 0.5f, spawnTile.y + 0.5f, 0);
             transform.position = worldPos;
         }
 
@@ -107,7 +107,7 @@ public class Actor : MonoBehaviour
 
         // 获取下一个目标瓦片
         MapTile nextTile = path[0];
-        Vector3 targetPos = MapManager.Instance.GridToWorld(nextTile.x, nextTile.y, 0);
+        Vector3 targetPos = MapManager.Instance.GridToWorld(nextTile.x + 0.5f, nextTile.y + 0.5f, 0);
         
         // 移动
         transform.position = Vector3.MoveTowards(transform.position, targetPos, moveSpeed * Time.deltaTime);
@@ -247,8 +247,14 @@ public class Actor : MonoBehaviour
     {
         if (tile == null) return false;
         
-        return tile.tileType == TileType.Grass || 
-               tile.tileType == TileType.Desert;
+        // 检查地形是否可通行
+        if (tile.tileType == TileType.Water) return false;
+        if (tile.tileType == TileType.Mountain) return false;
+        
+        // 检查是否有障碍物（建筑、其他单位等）
+        if (tile.hasObject) return false;
+        
+        return true;
     }
 
     /// <summary>

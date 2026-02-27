@@ -58,7 +58,7 @@ public class MapManager : MonoBehaviour
     /// <summary>
     /// 将网格坐标转换为世界坐标
     /// </summary>
-    public Vector3 GridToWorld(int x, int y, float z = 0f)
+    public Vector3 GridToWorld(float x, float y, float z = 0f)
     {
         return new Vector3(x * _tileSize, y * _tileSize, z);
     }
