@@ -393,6 +393,7 @@ MonoBehaviour:
   localPosText: {fileID: 0}
   closeButton: {fileID: 0}
   tilemap: {fileID: 0}
+  fontAsset: {fileID: 0}
 --- !u!1 &866452412
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,9 +10,24 @@ public class MapData : MonoBehaviour
     public int mapWidth;
     // 地图高度
     public int mapHeight;
+
+
+    /// <summary>
+    /// 瓦片像素大小
+    /// </summary>
+    public float tileSize = 8f;
+
+    /// <summary>
+    /// 地图中心点
+    /// </summary>
+    public Vector3 mapCenter;
+
+
     // 地图数据字典
     public Dictionary<Vector2Int, MapTile> mapDataDic = new Dictionary<Vector2Int, MapTile>();
     
+
+
     // 区块大小（8x8瓦片）
     public const int CHUNK_SIZE = 8;
     // 区块网格
@@ -46,6 +61,7 @@ public class MapData : MonoBehaviour
     {
         mapWidth = width;
         mapHeight = height;
+        mapCenter = new Vector3(mapWidth / 2f, mapHeight / 2f, 0f);
         EnsureInitialized();
         mapDataDic.Clear();
     }

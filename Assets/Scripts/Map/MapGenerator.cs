@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 /// <summary>
 /// 地图生成器
@@ -31,6 +31,9 @@ public class MapGenerator : MonoBehaviour
         MapChunkManager.Instance.CalculateAllRegions();
         
         Debug.Log("MapGenerator Start: 地图生成完成");
+
+        // 广播地图生成完成事件
+        GameEvent.OnGenerateComplete.Invoke();
     }
 
     /// <summary>
