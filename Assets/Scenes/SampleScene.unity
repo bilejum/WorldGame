@@ -341,6 +341,58 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1588328154}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &621618898
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 621618899}
+  - component: {fileID: 621618900}
+  m_Layer: 0
+  m_Name: UIManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &621618899
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621618898}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 44.253323, y: 63.93419, z: -5.07831}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2067955724}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &621618900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 621618898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3785e734b03bc304dbd5294c095d059b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  infoPanel: {fileID: 0}
+  positionText: {fileID: 0}
+  tileTypeText: {fileID: 0}
+  chunkIdText: {fileID: 0}
+  regionIdText: {fileID: 0}
+  localPosText: {fileID: 0}
+  closeButton: {fileID: 0}
+  tilemap: {fileID: 0}
 --- !u!1 &866452412
 GameObject:
   m_ObjectHideFlags: 0
@@ -351,6 +403,7 @@ GameObject:
   m_Component:
   - component: {fileID: 866452414}
   - component: {fileID: 866452413}
+  - component: {fileID: 866452419}
   - component: {fileID: 866452415}
   - component: {fileID: 866452418}
   m_Layer: 0
@@ -401,10 +454,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c77570e3930e8a846915d19cef613be2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _mapWidth: 100
-  _mapHeight: 100
-  _noiseScale: 0.1
+  _mapWidth: 128
+  _mapHeight: 128
+  _perlinScale: 5
   _seed: 0
+  _useMainPerlin: 1
+  _usePerlinStage2: 1
+  _usePerlinStage3: 1
+  _useRoundEdge: 1
 --- !u!114 &866452418
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -423,6 +480,18 @@ MonoBehaviour:
   waterTile: {fileID: 11400000, guid: 0a113080603430940bb7946ed46d8400, type: 2}
   mountainTile: {fileID: 11400000, guid: 56f9375f7f186784c883f0f32e926762, type: 2}
   desertTile: {fileID: 11400000, guid: 95c7f65c71d38ea4ebd3963d63a50c35, type: 2}
+--- !u!114 &866452419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 866452412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a347cee051c04d44a8b3e8c634a576c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1475359160
 GameObject:
   m_ObjectHideFlags: 0
@@ -453,6 +522,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00064157f595ce640a97681bbaadf300, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mapWidth: 0
+  mapHeight: 0
+  chunkCountX: 0
+  chunkCountY: 0
 --- !u!4 &1475359162
 Transform:
   m_ObjectHideFlags: 0
@@ -688,6 +761,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 866452414}
+  - {fileID: 621618899}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807

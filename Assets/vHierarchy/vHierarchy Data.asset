@@ -25,11 +25,11 @@ MonoBehaviour:
         - colorIndex: 2
           iconNameOrGuid: Settings Icon
           isIconRecursive: 1
-          isColorRecursive: 0
+          isColorRecursive: 1
         - colorIndex: 9
           iconNameOrGuid: 
           isIconRecursive: 0
-          isColorRecursive: 0
+          isColorRecursive: 1
         - colorIndex: 0
           iconNameOrGuid: MeshCollider Icon
           isIconRecursive: 1
