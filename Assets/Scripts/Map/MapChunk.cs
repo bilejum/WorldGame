@@ -22,6 +22,10 @@ public class MapChunk
     public MapChunk chunkDown;
     public List<MapChunk> neighbours = new List<MapChunk>();
     public List<MapChunk> neighboursAll = new List<MapChunk>();
+    // 自然物列表
+    public List<NatureObject> natureObjects = new List<NatureObject>();
+    // 自然物父对象Transform
+    public Transform natureParent;
     // 是否在地图边缘
     public bool worldEdge = false;
     // 是否需要更新

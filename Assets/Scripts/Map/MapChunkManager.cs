@@ -79,6 +79,26 @@ public class MapChunkManager : MonoBehaviour
         {
             chunk.CalculateRegions();
         }
+
+        Debug.Log("MapChunkManager: 区域计算完成");
+    }
+
+    /// <summary>
+    /// 为所有区块创建自然物父对象
+    /// </summary>
+    public void CreateNatureParents()
+    {
+        MapData mapData = MapManager.Instance.MapData;
+        if (mapData == null)
+            return;
+
+        foreach (MapChunk chunk in mapData.mapChunks)
+        {
+            GameObject natureObj = new GameObject($"Nature_Chunk_{chunk.x}_{chunk.y}");
+            chunk.natureParent = natureObj.transform;
+        }
+
+        Debug.Log("MapChunkManager: 自然物父对象创建完成");
     }
 
     /// <summary>
@@ -95,36 +115,5 @@ public class MapChunkManager : MonoBehaviour
         {
             chunk.dirtyRegions = true;
         }
-    }
-
-    /// <summary>
-    /// 获取指定区块范围内的所有区块
-    /// </summary>
-    public List<MapChunk> GetChunksInRange(int centerX, int centerY, int range)
-    {
-        MapData mapData = MapManager.Instance.MapData;
-        if (mapData == null)
-            return new List<MapChunk>();
-
-        List<MapChunk> result = new List<MapChunk>();
-
-        int startChunkX = Mathf.Max(0, centerX / MapData.CHUNK_SIZE - range);
-        int endChunkX = Mathf.Min(mapData.chunkCountX - 1, centerX / MapData.CHUNK_SIZE + range);
-        int startChunkY = Mathf.Max(0, centerY / MapData.CHUNK_SIZE - range);
-        int endChunkY = Mathf.Min(mapData.chunkCountY - 1, centerY / MapData.CHUNK_SIZE + range);
-
-        for (int y = startChunkY; y <= endChunkY; y++)
-        {
-            for (int x = startChunkX; x <= endChunkX; x++)
-            {
-                MapChunk chunk = mapData.GetChunk(x, y);
-                if (chunk != null)
-                {
-                    result.Add(chunk);
-                }
-            }
-        }
-
-        return result;
     }
 }

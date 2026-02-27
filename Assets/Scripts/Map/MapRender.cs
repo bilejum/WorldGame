@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -35,66 +35,72 @@ public class MapRender : MonoBehaviour
     public void RenderMap()
     {
         MapData mapData = MapManager.Instance.MapData;
-        if (mapData == null || mapData.mapDataDic == null)
+        if (mapData == null || tilemap == null)
         {
-            Debug.LogWarning("MapData is null or empty");
+            Debug.LogWarning("MapRender: MapData or Tilemap is null");
             return;
         }
 
-        tilemap.ClearAllTiles();
+        // 设置瓦片大小
+        MapManager.Instance.SetTileSize(tileSize);
 
-        List<Vector3Int> positions = new List<Vector3Int>();
-        List<TileBase> tiles = new List<TileBase>();
-
-        foreach (var kvp in mapData.mapDataDic)
+        // 遍历地图数据并设置瓦片
+        for (int x = 0; x < mapData.mapWidth; x++)
         {
-            Vector2Int pos = kvp.Key;
-            MapTile tile = kvp.Value;
+            for (int y = 0; y < mapData.mapHeight; y++)
+            {
+                MapTile tile = mapData.GetTile(x, y);
+                if (tile == null) continue;
 
-            positions.Add(new Vector3Int(pos.x, pos.y, 0));
-            tiles.Add(GetTileByType(tile.tileType));
+                Vector3Int tilePos = new Vector3Int(x, y, 0);
+                TileBase tileBase = GetTileBase(tile.tileType);
+
+                if (tileBase != null)
+                {
+                    tilemap.SetTile(tilePos, tileBase);
+                }
+            }
         }
 
-        if (positions.Count > 0)
-        {
-            tilemap.SetTiles(positions.ToArray(), tiles.ToArray());
-        }
+        // 调整Tilemap的transform以适应地图大小
+        AdjustTilemapTransform();
 
-        Debug.Log($"地图渲染完成，共 {positions.Count} 个地块");
+        Debug.Log("MapRender: 地图渲染完成");
     }
 
     /// <summary>
-    /// 根据地块类型获取Tile
+    /// 获取对应地形类型的瓦片
     /// </summary>
-    private TileBase GetTileByType(TileType tileType)
+    private TileBase GetTileBase(TileType tileType)
     {
-        switch (tileType)
+        return tileType switch
         {
-            case TileType.Grass:
-                return grassTile;
-            case TileType.Water:
-                return waterTile;
-            case TileType.Mountain:
-                return mountainTile;
-            case TileType.Desert:
-                return desertTile;
-            default:
-                return grassTile;
-        }
+            TileType.Grass => grassTile,
+            TileType.Water => waterTile,
+            TileType.Mountain => mountainTile,
+            TileType.Desert => desertTile,
+            _ => grassTile
+        };
     }
 
     /// <summary>
-    /// 刷新单个地块
+    /// 调整Tilemap的transform
     /// </summary>
-    public void RefreshTile(int x, int y)
+    private void AdjustTilemapTransform()
     {
         MapData mapData = MapManager.Instance.MapData;
-        MapTile tile = mapData.GetTile(x, y);
+        if (mapData == null) return;
 
-        if (tile != null)
-        {
-            Vector3Int pos = new Vector3Int(x, y, 0);
-            tilemap.SetTile(pos, GetTileByType(tile.tileType));
-        }
+        // 设置tilemap的位置和大小
+        tilemap.transform.position = Vector3.zero;
+        tilemap.transform.localScale = Vector3.one;
+    }
+
+    /// <summary>
+    /// 刷新地图渲染
+    /// </summary>
+    public void RefreshMap()
+    {
+        hasRendered = false;
     }
 }

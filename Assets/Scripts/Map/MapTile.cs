@@ -30,6 +30,8 @@ public class MapTile
     public MapRegion region;
     // 是否已检查
     public bool isChecked = false;
+    // 是否有树
+    public bool hasTree = false;
 
     /// <summary>
     /// 获取四个方向的邻居瓦片
