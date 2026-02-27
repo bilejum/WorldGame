@@ -31,6 +31,9 @@ public class UIManager : MonoBehaviour
     // Tilemap组件（用于射线检测）
     [SerializeField] private Tilemap tilemap;
 
+    // 瓦片高亮器（可选）
+    [SerializeField] private TileHighlighter tileHighlighter;
+
     // 字体资源
     [SerializeField] private TMP_FontAsset fontAsset;
 
@@ -237,6 +240,12 @@ public class UIManager : MonoBehaviour
         if (Input.GetMouseButtonDown(0))
         {
             HandleMouseClick();
+        }
+
+        // 高亮功能
+        if (tileHighlighter != null)
+        {
+            tileHighlighter.UpdateHighlight();
         }
     }
 

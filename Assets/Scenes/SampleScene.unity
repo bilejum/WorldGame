@@ -134,6 +134,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -224,11 +225,11 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.3
+  near clip plane: 0.1
   far clip plane: 1000
-  field of view: 34
+  field of view: 60
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 20
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -253,12 +254,30 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.38644287, y: 0.2424173, z: -10.072018}
+  m_LocalPosition: {x: 93.47688, y: 153.39761, z: -581.89}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1588328154}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33ec5954925b6a6488c2d78b5007aa1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 1
+  zoomSpeed: 3
+  minZoom: 5
+  maxZoom: 100
+  smoothTime: 0.1
+  smoothZoomTime: 0.1
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -393,6 +412,10 @@ MonoBehaviour:
   localPosText: {fileID: 0}
   closeButton: {fileID: 0}
   tilemap: {fileID: 0}
+  enableTileHighlight: 1
+  highlightObj: {fileID: 0}
+  highlightSprite: {fileID: 0}
+  highlightColor: {r: 1, g: 1, b: 1, a: 0.5}
   fontAsset: {fileID: 0}
 --- !u!1 &866452412
 GameObject:
@@ -525,6 +548,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mapWidth: 0
   mapHeight: 0
+  tileSize: 8
+  mapCenter: {x: 0, y: 0, z: 0}
   chunkCountX: 0
   chunkCountY: 0
 --- !u!4 &1475359162

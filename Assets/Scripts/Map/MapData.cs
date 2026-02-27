@@ -13,9 +13,9 @@ public class MapData : MonoBehaviour
 
 
     /// <summary>
-    /// 瓦片像素大小
+    /// 瓦片大小
     /// </summary>
-    public float tileSize = 8f;
+    public float tileSize = 1f;
 
     /// <summary>
     /// 地图中心点
