@@ -49,12 +49,10 @@ public class MapRender : MonoBehaviour
         foreach (var kvp in mapData.mapDataDic)
         {
             Vector2Int pos = kvp.Key;
-            TileData tileData = kvp.Value;
+            MapTile tile = kvp.Value;
 
-            var tile = GetTileByType(tileData.GetTileType());
-            
             positions.Add(new Vector3Int(pos.x, pos.y, 0));
-            tiles.Add(tile);
+            tiles.Add(GetTileByType(tile.tileType));
         }
 
         if (positions.Count > 0)
@@ -91,12 +89,12 @@ public class MapRender : MonoBehaviour
     public void RefreshTile(int x, int y)
     {
         MapData mapData = MapManager.Instance.MapData;
-        TileData tileData = mapData.GetTile(x, y);
+        MapTile tile = mapData.GetTile(x, y);
 
-        if (tileData != null)
+        if (tile != null)
         {
             Vector3Int pos = new Vector3Int(x, y, 0);
-            tilemap.SetTile(pos, GetTileByType(tileData.GetTileType()));
+            tilemap.SetTile(pos, GetTileByType(tile.tileType));
         }
     }
 }

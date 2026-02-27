@@ -17,7 +17,19 @@ public class MapGenerator : MonoBehaviour
     private void Start()
     {
         Debug.Log("MapGenerator Start: 开始生成地图");
+        
+        // 初始化MapData
+        MapManager.Instance.MapData.Initialize(_mapWidth, _mapHeight);
+        
+        // 生成地图
         GenerateMap();
+        
+        // 初始化区块系统
+        MapChunkManager.Instance.Initialize();
+        
+        // 计算区域
+        MapChunkManager.Instance.CalculateAllRegions();
+        
         Debug.Log("MapGenerator Start: 地图生成完成");
     }
 
@@ -81,7 +93,7 @@ public class MapGenerator : MonoBehaviour
                 TileType tileType = GetTileTypeByHeight(height);
 
                 // 设置地块数据
-                MapManager.Instance.MapData.SetTile(x, y, new TileData(tileType));
+                MapManager.Instance.MapData.SetTile(x, y, tileType);
             }
         }
     }
