@@ -47,3 +47,6 @@ TagManager:
   - name: NatureObject
     uniqueID: 965392677
     locked: 0
+  - name: UI
+    uniqueID: 128148923
+    locked: 0
